@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:REPSHOPLIST.ViewModels"
+             xmlns:model ="clr-namespace:REPSHOPLIST.Models"
+             x:Class="REPSHOPLIST.Views.MainPage"
+             Title="Lista de Compras Temu"
+             Shell.TitleColor="LightSkyBlue">
+    <ScrollView>
+        <Grid
+            RowDefinitions="Auto, *"
+            Padding="10"
+            RowSpacing="10">
+            <Grid
+                RowDefinitions="Auto, Auto"
+                 ColumnDefinitions="Auto, *, Auto"
+                 ColumnSpacing="10"
+                 RowSpacing="10">
+
+                <Label
+                    Text="Producto:"
+                    VerticalOptions="Center"
+                    HorizontalOptions="End"
+                    FontSize="Medium"/>
+                <Entry
+                     Grid.Column="1"
+                     BackgroundColor="LightBlue"/>
+
+                <Label
+                    Grid.Row="1"
+                    Text="Cantidad:"
+                    VerticalOptions="Center"
+                    HorizontalOptions="End"
+                    FontSize="Medium"/>
+                <Entry
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    BackgroundColor="LightBlue"/>
+                <Button
+                    Grid.Column="2"
+                    Text="+"
+                    BorderWidth="2"
+                    BorderColor="Black"
+                    BackgroundColor="Orange"
+                    FontSize="Medium"/>
+                <Button
+                    Grid.Row="1"
+                    Grid.Column="2"
+                    Text="X"
+                    BorderWidth="2"
+                    BorderColor="Black"
+                    BackgroundColor="Orange"
+                    FontSize="Medium"/>
+            </Grid>
+
+            <CollectionView
+                Grid.Row="1"
+                BackgroundColor="LightCyan"
+                SelectionMode="Single"
+                EmptyView="Aun no se han registrado productos">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate
+                        x:DataType="model:Producto">
+                        <Border>
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="5"/>
+                            </Border.StrokeShape>
+                            <Grid
+                               ColumnDefinitions="Auto,*,Auto"
+                               Padding="8,0">
+                                <CheckBox
+                                IsChecked="False"/>
+                                <Label
+                                 Grid.Column="1"
+                                 Text="Peluche"
+                                 VerticalOptions="Center"/>
+                                <Label
+                                  Grid.Column="2"
+                                  Text="3"
+                                  VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </ScrollView>
+</ContentPage>
